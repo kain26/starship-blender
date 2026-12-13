@@ -8,3 +8,5 @@ Start with the [runbook](implement.md) and [project log](documentation.md). Chec
 - Distinguish published specifications, photographic estimates and artistic choices. Record each meaningful update in documentation.md with the change, checks actually run, limits and next step. Keep private conversation, credentials, personal paths and machine settings out of the repository.
 - Commit and push each verified milestone to the authorized branch. Inspect the staged diff and effective author and committer identities first. Preserve unrelated edits. Compare local HEAD with the live remote branch after each push. Avoid force pushes.
 - Track source, documentation and selected previews. Distribute the generated scene through GitHub Releases. Exclude installers, caches, reference photos, third-party models and backups.
+
+Before publishing, run `blender -b build/Starship-V2.blend --python-exit-code 1 -P src/verify.py`. Keep the saved scene portable and check the release asset for machine-specific file paths.

@@ -10,8 +10,8 @@ from mathutils import Matrix, Vector
 def orbit(scene, camera, coll):
     bpy.context.view_layer.update()
     pose = camera.matrix_world.normalized()
-    p = (0.23 - 0.5) * 36 / 52 / 1.6
-    n = Vector((-0.145, 1.0, p)).normalized()
+    p = (0.14 - 0.5) * 36 / 52 / 1.6
+    n = Vector((-0.226, 1.0, p)).normalized()
     direction = Vector((0.0, p, -1.0)).normalized()
     radius = 755.0
     center = 580.0 * direction - radius * n

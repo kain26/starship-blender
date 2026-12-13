@@ -17,6 +17,7 @@ OUT.mkdir(exist_ok=True)
 if not bpy.app.background:
     raise RuntimeError("Run in a separate Blender process with --background")
 sys.path.insert(0, str(D))
+from engines import engines
 from orbit import orbit
 from service import service
 
@@ -35,8 +36,8 @@ sc.cycles.glossy_bounces = 3
 sc.cycles.use_denoising = True
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.adaptive_threshold = 0.025
-sc.render.resolution_x = 2880
-sc.render.resolution_y = 1800
+sc.render.resolution_x = 3840
+sc.render.resolution_y = 2400
 sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
 sc.render.fps = 24
@@ -989,6 +990,7 @@ def hardware():
 hardware()
 
 service(panel, root)
+engines(bay, root)
 
 
 def view(pos, at, ang=0):
@@ -1012,8 +1014,12 @@ def camera(name, azi, el, dist, z, tilt, lens=52):
 
 
 cam = camera("01   /   Earthrise", 130, -38, 77, 19, 69)
+camera("02   /   Engine bay", 115, -78, 19.8, 0.55, 31, 38).data.shift_x = 0.016
+camera("03   /   Nose", 139, -15, 23.8, 44.2, 57, 40)
+camera("04   /   Service side", 100, -4, 82, 25.5, 78, 47)
+camera("05   /   Heat shield", -90, 5, 82, 25.5, 78, 47)
 sc.camera = cam
-cam.data.shift_y = -0.025
+cam.data.shift_y = -0.016
 
 
 def lamp(name, xyz, target, energy, size, col, sy=0):
@@ -1051,6 +1057,7 @@ env.image = bpy.data.images.load(
 )
 env.image.pack()
 env.image.filepath = "//studio.exr"
+env.image.packed_files[0].filepath = "//studio.exr"
 bg.inputs[1].default_value = 0.22
 mix = nodes.new("ShaderNodeMixRGB")
 mix.location = (-305, 250)
@@ -1099,6 +1106,36 @@ print(
 )
 assert sum(ob.get("ceramic pieces", 0) for ob in model.all_objects) == tilecount
 assert 17000 < tilecount < 25000
+for frame, marker in [
+    (1, "Orbit"),
+    (28, "Steel"),
+    (88, "Profile"),
+    (148, "Thermal protection"),
+    (208, "Profile"),
+]:
+    sc.timeline_markers.new(marker, frame=frame)
+notes = bpy.data.texts.new("START HERE • Scene guide")
+notes.write("""STARSHIP V2   /   External study
+1 m per unit   /   frame 1–240   /   24 fps
+Press Space for one full turn in ten seconds. Render frame 1 for Earthrise.
+To edit a tile, select its band, switch to Edit Mode and hover over it, then press L.
+The four hinge empties group the flap assemblies. Mirrored pairs share mesh data.
+The three bells of each size also use linked geometry. Make single-user for independent edits.
+Earth and the light rig are hidden in the modeling viewport. Render the main camera to see them.
+
+For the auxiliary cameras, disable the EARTH collection in renders.
+This is an exterior reconstruction with estimated details and a display turntable.
+No flight physics are simulated.
+https://github.com/kain26/starship-blender
+Independent artwork by kain26. MIT license, see repository. Packed studio HDRI by Greg Zaal / Poly Haven, CC0.
+""")
+# Blender's default Shading workspace stores the local home directory.
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        for editor in area.spaces:
+            if editor.type == "FILE_BROWSER" and editor.params:
+                editor.params.directory = b" " * len(editor.params.directory)
+                editor.params.directory = b"//"
 path = OUT / "Starship-V2.blend"
 bpy.context.preferences.filepaths.save_version = 1
 bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
