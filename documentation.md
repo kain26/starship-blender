@@ -1,7 +1,12 @@
-# 项目记录
+# Project log
 
-## 2026-12-13 · M1 船体与表面
+## 2026-12-13 · M1 · Hull and surface
 
-- 已在 Blender 5.3.1 以 [手册](implement.md) 中的后台命令构建并重新打开场景。生成器断言通过。当前有 21 圈钢制筒段、四个翼面枢轴及 21,916 个隔热瓦几何块，包含船体 17,116 块和翼面、铰链覆盖件 4,800 块。
-- 检查了金属侧、鼻锥、隔热侧和[后翼铰链近景](images/heat-shield.png)。降低了反射强度以保留焊缝。鼻锥分带重排，避免瓦片在尖端过度拉伸。重新加载后第 1 帧以 35% 分辨率、6 次采样完成预览。
-- 当前尾裙开口尚未安装喷口。下一步从 M2 接入尾部组件，并检查整圈取景和资源可移植性。
+- Built and reopened the scene in Blender 5.3.1 using the [background build](implement.md). Generator assertions passed. The model contains 21 steel courses, four flap pivots and 21,916 ceramic pieces. Of those, 17,116 are on the body and 4,800 on the flaps and hinge covers.
+- Inspected the service side, nose, heat shield and [aft hinge detail](images/heat-shield.png). Reduced reflections to preserve the weld pattern and changed the tile spacing by nose band to limit stretching. Rendered frame 1 after reopening at 35% resolution and six samples.
+- The skirt was still open at this stage. Next, integrate the aft assembly and check turntable framing and file portability.
+
+## 2026-12-13 · Public documentation
+
+- Adopted English across the repository, including contributor instructions and future embedded scene notes. Checked relative links and scanned the tracked text for non-English labels.
+- M1 was pushed and its remote commit matched local HEAD. M2 is the next modeling checkpoint.

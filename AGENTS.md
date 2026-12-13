@@ -1,9 +1,10 @@
-# Starship Blender 协作入口
+# Starship Blender contributor guide
 
-开始前先读[执行手册](implement.md)和[项目记录](documentation.md)，核对分支、工作区和远端，再按[项目规格](spec.md)与[里程碑计划](plans.md)从未完成的阶段继续。新需求先更新受影响的范围和验收项。
+Start with the [runbook](implement.md) and [project log](documentation.md). Check the branch, local changes and remote state. Use the [specification](spec.md) and [milestones](plans.md) to identify the first unfinished task. Update affected acceptance criteria when the scope changes.
 
-- 源码在 `src/`。以 Blender 自带的 Python 运行为准。比例为每单位一米，船轴沿 +Z，尾部基准面 Z=0，隔热面朝 −Y，服务面朝 +Y。
-- 修改生成器后运行 `blender -b --factory-startup --python-exit-code 1 -P src/build.py`，再从保存的文件重新加载渲染。检查全景与修改部位特写。保留已有手工修改的文件。
-- 公开资料、照片估算和美术处理分别标明。每次有效进展都同步更新 documentation.md，记录改动、真实验证结果、尚未验证的内容及下一步。不要在公开文档写入私有对话、凭据、机器配置或本地个人路径。
-- 项目维护者要求每次经过验证的阶段进展都提交并推送。先核对授权的目标分支、差异、作者和提交者身份，保留他人修改。推送后用实时远端 SHA 与本地 HEAD 比较。遇到分叉保留双方历史，禁止强推。
-- 仅提交源码、文档和精选预览。大型场景文件随 GitHub Release 发布。不要提交安装包、缓存、未授权照片、外部模型或备份。
+- Use English for every repository file, code comment, scene label, embedded note, preview caption, commit message and release.
+- Run the generator with Blender's Python. One unit is one meter. The ship points along +Z, with its skirt at Z = 0, heat shield facing −Y and service side facing +Y.
+- Build with `blender -b --factory-startup --python-exit-code 1 -P src/build.py`. Reopen the saved file in a fresh process. Inspect a full view and a close-up of the affected area. Preserve hand-edited files.
+- Distinguish published specifications, photographic estimates and artistic choices. Record each meaningful update in documentation.md with the change, checks actually run, limits and next step. Keep private conversation, credentials, personal paths and machine settings out of the repository.
+- Commit and push each verified milestone to the authorized branch. Inspect the staged diff and effective author and committer identities first. Preserve unrelated edits. Compare local HEAD with the live remote branch after each push. Avoid force pushes.
+- Track source, documentation and selected previews. Distribute the generated scene through GitHub Releases. Exclude installers, caches, reference photos, third-party models and backups.

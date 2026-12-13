@@ -1,7 +1,7 @@
-# 里程碑
+# Milestones
 
-[规格](spec.md)决定验收范围。[项目记录](documentation.md)保存每次验证结果。
+The [specification](spec.md) defines the acceptance criteria. The [project log](documentation.md) records evidence and the handoff point for each stage.
 
-1. **M1 · 船体与表面**。以 52 m 总高、9 m 钢壳直径建立筒体与鼻锥。完成隔热瓦、四翼、金属侧附件和轨道场景。后台构建，重新打开并检查瓦片与铰链特写。
-2. **M2 · 尾部与整体验证**。基于 M1 增加六个喷口和尾裙细节。验证模型尺寸、分组、转台、内嵌资源、尾部与轨道构图。
-3. **M3 · 发布**。基于 M2 渲染高清全景与近景，检查文档及干净目录重建结果。发布版本对应的 Blender 文件，核对公开状态、远端提交和下载文件校验值。
+1. **M1 · Hull and surface** — Build the barrel, nose, segmented heat shield, flaps, service fixtures and orbital setting. Reopen a background build and inspect the tiles and hinges at close range.
+2. **M2 · Aft assembly and integration** — Fit six nozzles and skirt detail to the M1 hull. Check dimensions, object groups, turntable framing, packed assets and underside views.
+3. **M3 · Distribution** — Render the assembled model and close-ups. Verify a clean rebuild and documentation links. Publish a versioned Blender file and verify repository visibility, branch parity and the download checksum.
