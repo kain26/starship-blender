@@ -25,6 +25,10 @@ assert (
 tiles = sum(o.get("ceramic pieces", 0) for o in parts)
 assert tiles == root["modeled tile count"] and tiles > 17000
 assert scene.frame_start == 1 and scene.frame_end == 240 and scene.render.fps == 24
+assert len(bpy.data.cameras) == 6
+assert not scene.render.use_stamp_filename
+for mesh in bpy.data.meshes:
+    assert not mesh.validate(clean_customdata=False), mesh.name
 assert bpy.data.images["studio.exr"].packed_file
 assert not bpy.utils.blend_paths(absolute=True, packed=False)
 for text in bpy.data.texts:

@@ -28,3 +28,9 @@ blender -b build/Starship-V2.blend --python-exit-code 1 -P src/verify.py
 ```
 
 The check reads the saved geometry, finds the six bells and four hinge pivots, verifies the packed reflection map and checks camera clearance throughout the turntable. The last key at frame 241 closes the loop and stays outside the playback range. Camera clearance uses the projected corners of part bounds. Inspect the final frames for shading and overlaps separately.
+
+## Render and release
+
+Run `blender -b build/Starship-V2.blend --python-exit-code 1 -P src/render.py` from the repository root. The script switches cameras in memory, renders the three close-ups against a plain background, restores the orbital setting and renders frame 1. It does not resave the scene.
+
+Inspect the four images, including the selected JPEGs under `images/`. Check render metadata for local file paths. Blender can include the active filename by default, so the generator disables that metadata field. Only publish the verified blend, the four PNGs and their SHA-256 manifest as release assets. Confirm the tag target, download the published assets and compare checksums before marking a release verified.

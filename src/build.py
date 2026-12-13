@@ -41,6 +41,7 @@ sc.render.resolution_y = 2400
 sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = "PNG"
 sc.render.fps = 24
+sc.render.use_stamp_filename = False
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Medium High Contrast"
 sc.render.film_transparent = False
@@ -1018,6 +1019,9 @@ camera("02   /   Engine bay", 115, -78, 19.8, 0.55, 31, 38).data.shift_x = 0.016
 camera("03   /   Nose", 139, -15, 23.8, 44.2, 57, 40)
 camera("04   /   Service side", 100, -4, 82, 25.5, 78, 47)
 camera("05   /   Heat shield", -90, 5, 82, 25.5, 78, 47)
+hinge_camera = camera("06   /   Aft hinge", 0, 0, 24, 8, 48, 53)
+hinge_camera.location = (16, -19, 3)
+hinge_camera.rotation_euler = view(hinge_camera.location, (3, -1, 8), 48).to_euler()
 sc.camera = cam
 cam.data.shift_y = -0.016
 
