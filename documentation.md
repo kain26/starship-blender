@@ -24,3 +24,10 @@
 - Disabled filename stamps after finding a machine-local source path in the original tile preview metadata. Re-rendered the release views from a fresh source directory. Earlier Git snapshots preserve the previous preview.
 - The release candidate uses a 3840 × 2400 orbital frame and three 1920 × 1200 detail frames. The model is editable in Blender 5.3.1. Tests so far cover macOS on Apple Silicon. Other platforms and Blender versions remain untested.
 - Next, publish v1.0.0, verify the remote tag and compare the downloaded attachments to the local manifest.
+
+## 2026-12-13 · M3 complete · [v1.0.0](https://github.com/kain26/starship-blender/releases/tag/v1.0.0)
+
+- Verified that the repository is public and the version tag resolves to [44611d8](https://github.com/kain26/starship-blender/commit/44611d83ff01d202a43123b8476332a532738d9d). The release contains one Blender scene, four PNGs and SHA256SUMS.
+- Downloaded all six attachments through the public release links without GitHub authentication. The manifest matched the local copy. All five data files passed `shasum -a 256 -c SHA256SUMS`. The scene SHA-256 is `671e51ff253d97d1b4b75854db1c38ddc27407d1382b631482785b72623ff329`.
+- Reopened the downloaded file and ran the scene checker. All 116 meshes passed Blender validation. Six cameras, four hinge pivots, six bells, 21,916 tile pieces, embedded textures and the full turntable passed. Reviewed all gallery views and checked the release files for local paths. Ruff and relative documentation link checks passed.
+- The first release is complete. For the next change, start from [AGENTS.md](AGENTS.md), review the scope and rebuild from source. Preserve the published tag. Record new evidence in this log before pushing.
